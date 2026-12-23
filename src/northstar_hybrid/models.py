@@ -64,5 +64,6 @@ class Answer(BaseModel):
     reason: str | None = None
     citations: list[str] = Field(default_factory=list)
     hits: list[Hit] = Field(default_factory=list)
+    raw_output: str = ""  # the model's own text, kept even when the answer is rejected
     truncated: bool = False
     latency_ms: float = 0.0

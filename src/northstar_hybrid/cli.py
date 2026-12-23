@@ -10,8 +10,10 @@ from .calibration import retrieve_ungated, run_grid, select
 from .config import Settings
 from .datasets import inspect_data, load_cases
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
+from .generation import LocalGenerator
 from .indexing import build_index
 from .ingestion import chunk_documents, load_documents
+from .pipeline import SYSTEMS, Pipeline, model_for
 from .prompts import format_context, render_prompt, style_guidance
 from .retrieval import Retriever, accepted_hits, passes_gate
 from .training import train_adapter
@@ -243,3 +245,46 @@ def check_adapter(question: str) -> None:
         tokens = ", ".join(f"{tokenizer.decode([int(i)])!r} {float(p):.2f}"
                            for p, i in zip(top.values, top.indices, strict=True))
         click.echo(f"  {name:<7} first-token top 3: {tokens}")
+
+
+@cli.command()
+@click.argument("question")
+@click.option(
+    "--system", "systems", type=click.Choice(SYSTEMS), multiple=True, default=("base",),
+    show_default=True, help="Repeat to compare systems on one shared retrieval.",
+)
+@click.option("--json", "as_json", is_flag=True, help="Print the full answer records.")
+def ask(question: str, systems: tuple[str, ...], as_json: bool) -> None:
+    """Answer QUESTION with each chosen system: answered, abstained or rejected."""
+
+    settings = Settings.from_env()
+    pipeline = Pipeline.build(settings, _dense_encoder(settings, smoke=False))
+    try:
+        hits = pipeline.retrieve(question)
+        generators: dict[str, LocalGenerator] = {}  # base and no-rag share one model
+        answers = []
+        for system in dict.fromkeys(systems):
+            model = model_for(system)
+            if model not in generators:
+                generators[model] = LocalGenerator(settings, with_adapter=model == "hybrid")
+            answers.append(pipeline.answer(question, system, generators[model], hits=hits))
+    finally:
+        pipeline.close()
+
+    if as_json:
+        click.echo(json.dumps([a.model_dump() for a in answers], indent=2))
+        return
+    click.echo(f"Evidence (gate: dense >= {settings.min_dense_score} "
+               f"and bm25 > {settings.min_bm25_score}):")
+    for hit in hits:
+        verdict = "accepted" if hit.accepted else "rejected"
+        click.echo(f"  {hit.chunk_id:<22} dense={hit.dense_score:.3f} "
+                   f"bm25={hit.bm25_score:.2f}  {verdict}")
+    for a in answers:
+        click.echo(f"\n[{a.system}] {a.status}" + (f" ({a.reason})" if a.reason else "")
+                   + (" [truncated]" if a.truncated else "") + f"  {a.latency_ms:.0f} ms")
+        click.echo(f"  answer:    {a.answer}")
+        if a.status != "answered" and a.raw_output:
+            click.echo(f"  model said: {a.raw_output}")
+        if a.citations:
+            click.echo(f"  citations: {a.citations}")
