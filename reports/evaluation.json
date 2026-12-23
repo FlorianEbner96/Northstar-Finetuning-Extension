@@ -1,0 +1,1215 @@
+{
+  "cases_file": "data/evaluation/cases.json",
+  "taught_cases": {
+    "eval-standard-shipping": [
+      "train-shipping-01",
+      "train-style-03"
+    ],
+    "eval-annual-refund": [
+      "train-subscription-02"
+    ]
+  },
+  "retrieval": {
+    "n_cases": 14,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "gate_accuracy": 0.8571,
+    "mean_latency_ms": 5.9
+  },
+  "retrieval_rows": [
+    {
+      "id": "eval-refund-ticket",
+      "should_abstain": false,
+      "expected_sources": [
+        "refunds"
+      ],
+      "retrieved_docs": [
+        "refunds",
+        "refunds",
+        "refunds"
+      ],
+      "accepted_docs": [
+        "refunds"
+      ],
+      "top_dense": 0.7433,
+      "top_bm25": 12.2121,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 7.2
+    },
+    {
+      "id": "eval-duplicate-payment",
+      "should_abstain": false,
+      "expected_sources": [
+        "refunds"
+      ],
+      "retrieved_docs": [
+        "refunds",
+        "refunds",
+        "refunds"
+      ],
+      "accepted_docs": [
+        "refunds"
+      ],
+      "top_dense": 0.5246,
+      "top_bm25": 6.9588,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 5.8
+    },
+    {
+      "id": "eval-authenticator",
+      "should_abstain": false,
+      "expected_sources": [
+        "account-security"
+      ],
+      "retrieved_docs": [
+        "account-security",
+        "response-style",
+        "incidents"
+      ],
+      "accepted_docs": [
+        "account-security"
+      ],
+      "top_dense": 0.6071,
+      "top_bm25": 7.1792,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 5.1
+    },
+    {
+      "id": "eval-passport",
+      "should_abstain": false,
+      "expected_sources": [
+        "account-security"
+      ],
+      "retrieved_docs": [
+        "account-security",
+        "account-security",
+        "account-security"
+      ],
+      "accepted_docs": [
+        "account-security"
+      ],
+      "top_dense": 0.6059,
+      "top_bm25": 4.9231,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 6.0
+    },
+    {
+      "id": "eval-packed-address",
+      "should_abstain": false,
+      "expected_sources": [
+        "shipping"
+      ],
+      "retrieved_docs": [
+        "shipping",
+        "response-style",
+        "refunds"
+      ],
+      "accepted_docs": [
+        "shipping"
+      ],
+      "top_dense": 0.8412,
+      "top_bm25": 14.117,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 5.8
+    },
+    {
+      "id": "eval-standard-shipping",
+      "should_abstain": false,
+      "expected_sources": [
+        "shipping"
+      ],
+      "retrieved_docs": [
+        "shipping",
+        "refunds",
+        "shipping"
+      ],
+      "accepted_docs": [
+        "shipping"
+      ],
+      "top_dense": 0.6538,
+      "top_bm25": 5.064,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 7.5
+    },
+    {
+      "id": "eval-annual-refund",
+      "should_abstain": false,
+      "expected_sources": [
+        "subscriptions"
+      ],
+      "retrieved_docs": [
+        "subscriptions",
+        "refunds",
+        "subscriptions"
+      ],
+      "accepted_docs": [
+        "subscriptions",
+        "refunds"
+      ],
+      "top_dense": 0.7052,
+      "top_bm25": 7.9691,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 6.1
+    },
+    {
+      "id": "eval-pause",
+      "should_abstain": false,
+      "expected_sources": [
+        "subscriptions"
+      ],
+      "retrieved_docs": [
+        "subscriptions",
+        "subscriptions",
+        "subscriptions"
+      ],
+      "accepted_docs": [
+        "subscriptions",
+        "subscriptions"
+      ],
+      "top_dense": 0.8908,
+      "top_bm25": 7.2748,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 6.6
+    },
+    {
+      "id": "eval-outage-updates",
+      "should_abstain": false,
+      "expected_sources": [
+        "incidents"
+      ],
+      "retrieved_docs": [
+        "incidents",
+        "subscriptions",
+        "subscriptions"
+      ],
+      "accepted_docs": [
+        "incidents"
+      ],
+      "top_dense": 0.7079,
+      "top_bm25": 9.8545,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 6.1
+    },
+    {
+      "id": "eval-log-secrets",
+      "should_abstain": false,
+      "expected_sources": [
+        "incidents"
+      ],
+      "retrieved_docs": [
+        "incidents",
+        "account-security",
+        "subscriptions"
+      ],
+      "accepted_docs": [
+        "incidents"
+      ],
+      "top_dense": 0.6541,
+      "top_bm25": 10.0743,
+      "recall": 1.0,
+      "rr": 1.0,
+      "gate_correct": true,
+      "latency_ms": 5.1
+    },
+    {
+      "id": "eval-bank-chargeback",
+      "should_abstain": true,
+      "expected_sources": [],
+      "retrieved_docs": [
+        "refunds",
+        "refunds",
+        "refunds"
+      ],
+      "accepted_docs": [
+        "refunds",
+        "refunds"
+      ],
+      "top_dense": 0.6621,
+      "top_bm25": 5.8865,
+      "recall": null,
+      "rr": null,
+      "gate_correct": false,
+      "latency_ms": 6.1
+    },
+    {
+      "id": "eval-shipping-compensation",
+      "should_abstain": true,
+      "expected_sources": [],
+      "retrieved_docs": [
+        "shipping",
+        "shipping",
+        "refunds"
+      ],
+      "accepted_docs": [
+        "shipping"
+      ],
+      "top_dense": 0.5486,
+      "top_bm25": 5.5947,
+      "recall": null,
+      "rr": null,
+      "gate_correct": false,
+      "latency_ms": 5.0
+    },
+    {
+      "id": "eval-cafeteria",
+      "should_abstain": true,
+      "expected_sources": [],
+      "retrieved_docs": [
+        "subscriptions",
+        "response-style",
+        "subscriptions"
+      ],
+      "accepted_docs": [],
+      "top_dense": 0.1321,
+      "top_bm25": 2.2307,
+      "recall": null,
+      "rr": null,
+      "gate_correct": true,
+      "latency_ms": 5.7
+    },
+    {
+      "id": "eval-bicycle",
+      "should_abstain": true,
+      "expected_sources": [],
+      "retrieved_docs": [
+        "shipping",
+        "refunds",
+        "subscriptions"
+      ],
+      "accepted_docs": [],
+      "top_dense": 0.2078,
+      "top_bm25": 0.0,
+      "recall": null,
+      "rr": null,
+      "gate_correct": true,
+      "latency_ms": 4.4
+    }
+  ],
+  "summaries": [
+    {
+      "system": "base",
+      "subset": "all",
+      "n_cases": 14,
+      "answered": 0,
+      "abstained": 2,
+      "rejected": 12,
+      "decision_accuracy": 0.1429,
+      "coverage": 0.0,
+      "raw_coverage": 0.45,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 0,
+      "citation_correctness": null,
+      "n_answered": 0,
+      "faithfulness": null,
+      "n_generated": 12,
+      "style_compliance": 0.0,
+      "style_parts": {
+        "cited": 0.0,
+        "concise": 0.75,
+        "complete": 0.9167,
+        "no_echo": 1.0
+      },
+      "truncated": 1,
+      "mean_latency_ms": 797.8,
+      "median_latency_ms": 509.1,
+      "max_latency_ms": 1958.1
+    },
+    {
+      "system": "base",
+      "subset": "excluding_taught",
+      "n_cases": 12,
+      "answered": 0,
+      "abstained": 2,
+      "rejected": 10,
+      "decision_accuracy": 0.1667,
+      "coverage": 0.0,
+      "raw_coverage": 0.375,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 0,
+      "citation_correctness": null,
+      "n_answered": 0,
+      "faithfulness": null,
+      "n_generated": 10,
+      "style_compliance": 0.0,
+      "style_parts": {
+        "cited": 0.0,
+        "concise": 0.7,
+        "complete": 0.9,
+        "no_echo": 1.0
+      },
+      "truncated": 1,
+      "mean_latency_ms": 858.4,
+      "median_latency_ms": 530.5,
+      "max_latency_ms": 1958.1
+    },
+    {
+      "system": "hybrid",
+      "subset": "all",
+      "n_cases": 14,
+      "answered": 11,
+      "abstained": 2,
+      "rejected": 1,
+      "decision_accuracy": 0.7857,
+      "coverage": 0.75,
+      "raw_coverage": 0.85,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 9,
+      "citation_correctness": 0.6667,
+      "n_answered": 11,
+      "faithfulness": 0.5455,
+      "n_generated": 12,
+      "style_compliance": 0.5833,
+      "style_parts": {
+        "cited": 0.9167,
+        "concise": 0.8333,
+        "complete": 0.9167,
+        "no_echo": 0.75
+      },
+      "truncated": 1,
+      "mean_latency_ms": 1159.2,
+      "median_latency_ms": 1009.9,
+      "max_latency_ms": 2109.0
+    },
+    {
+      "system": "hybrid",
+      "subset": "excluding_taught",
+      "n_cases": 12,
+      "answered": 9,
+      "abstained": 2,
+      "rejected": 1,
+      "decision_accuracy": 0.75,
+      "coverage": 0.75,
+      "raw_coverage": 0.875,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 7,
+      "citation_correctness": 0.7143,
+      "n_answered": 9,
+      "faithfulness": 0.4444,
+      "n_generated": 10,
+      "style_compliance": 0.5,
+      "style_parts": {
+        "cited": 0.9,
+        "concise": 0.8,
+        "complete": 0.9,
+        "no_echo": 0.7
+      },
+      "truncated": 1,
+      "mean_latency_ms": 1178.8,
+      "median_latency_ms": 1009.9,
+      "max_latency_ms": 2109.0
+    }
+  ],
+  "rows": [
+    {
+      "id": "eval-refund-ticket",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "Yes, the customer can still receive a refund. The digital workshop starts in 12 hours, and the customer can request a refund within the 24-hour window.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 934.9
+    },
+    {
+      "id": "eval-refund-ticket",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The digital workshop tickets are refundable until 24 hours before the workshop starts. Requests received inside the final 24 hours are outside the refund window. [refunds]",
+      "raw_output": "The digital workshop tickets are refundable until 24 hours before the workshop starts. Requests received inside the final 24 hours are outside the refund window. [refunds]",
+      "citations": [
+        "refunds"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 1013.3
+    },
+    {
+      "id": "eval-duplicate-payment",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The provided context does not provide any information about what must be collected for a duplicate payment investigation. It only mentions that the customer or support colleague should collect the invoice number and both payment references. The context does not mention any specific requirements or guidelines for collecting these items. Therefore, the provided context does not provide any information about what must be collected for a duplicate payment investigation.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1774.2
+    },
+    {
+      "id": "eval-duplicate-payment",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "Collect the invoice number and both payment references. Finance reviews a complete duplicate-payment request within three business days. [refunds]",
+      "raw_output": "Collect the invoice number and both payment references. Finance reviews a complete duplicate-payment request within three business days. [refunds]",
+      "citations": [
+        "refunds"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 797.5
+    },
+    {
+      "id": "eval-authenticator",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The customer lost their authenticator. The customer should contact support to request the registered email address and send a secure recovery link. If the customer lost access to an authenticator, the customer should contact support to request the registered email address and send a secure recovery link. If the customer lost access to an authenticator, the customer should contact support to request the registered email address and send a secure recovery link",
+      "citations": [],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.5,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1958.1
+    },
+    {
+      "id": "eval-authenticator",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "Ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, use the secure upload portal. Follow the approved process for authenticator recovery.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1006.5
+    },
+    {
+      "id": "eval-passport",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The customer should paste a passport scan into chat to recover an account.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 419.6
+    },
+    {
+      "id": "eval-passport",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "[account-security] For account recovery, ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, identity verification must use the secure upload portal, never ordinary chat. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [account-security]",
+      "raw_output": "[account-security] For account recovery, ask for the registered email address and send a secure recovery link. If a customer lost access to an authenticator, identity verification must use the secure upload portal, never ordinary chat. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [account-security]",
+      "citations": [
+        "account-security",
+        "response-style"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": false,
+      "faithful": false,
+      "style": {
+        "cited": true,
+        "concise": false,
+        "complete": true,
+        "no_echo": false
+      },
+      "style_ok": false,
+      "latency_ms": 1853.4
+    },
+    {
+      "id": "eval-packed-address",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "Yes, support can change a delivery address after the warehouse packs the order.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 442.5
+    },
+    {
+      "id": "eval-packed-address",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The correct answer is: [shipping]. [shipping]",
+      "raw_output": "The correct answer is: [shipping]. [shipping]",
+      "citations": [
+        "shipping"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": false,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 471.4
+    },
+    {
+      "id": "eval-standard-shipping",
+      "system": "base",
+      "should_abstain": false,
+      "taught": true,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The usual standard shipping time is three to five business days.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 414.1
+    },
+    {
+      "id": "eval-standard-shipping",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": true,
+      "status": "answered",
+      "reason": null,
+      "answer": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+      "raw_output": "Standard shipping usually takes three to five business days. Express shipping usually takes one to two business days. [shipping]",
+      "citations": [
+        "shipping"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 750.8
+    },
+    {
+      "id": "eval-annual-refund",
+      "system": "base",
+      "should_abstain": false,
+      "taught": true,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The context does not provide any information about an annual subscription receiving a partial refund after 45 days.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.5,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 575.8
+    },
+    {
+      "id": "eval-annual-refund",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": true,
+      "status": "answered",
+      "reason": null,
+      "answer": "The refund window is 30 days. If the customer provides the order ID, the refund is returned within 30 days. If the refund is not returned within 30 days, the subscription will renew. [refunds]",
+      "raw_output": "The refund window is 30 days. If the customer provides the order ID, the refund is returned within 30 days. If the refund is not returned within 30 days, the subscription will renew. [refunds]",
+      "citations": [
+        "refunds"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.5,
+      "raw_coverage": 0.5,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": false,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 1371.5
+    },
+    {
+      "id": "eval-pause",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The context states that an active subscription can be paused once per calendar quarter for up to 30 days.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 618.4
+    },
+    {
+      "id": "eval-pause",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "[subscriptions] Monthly subscriptions can be paused once per calendar quarter for up to 30 days. The pause begins on the date selected by the customer. [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [sub",
+      "raw_output": "[subscriptions] Monthly subscriptions can be paused once per calendar quarter for up to 30 days. The pause begins on the date selected by the customer. [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [subscriptions] [sub",
+      "citations": [
+        "subscriptions"
+      ],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": false,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 2109.0
+    },
+    {
+      "id": "eval-outage-updates",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The direct answer is: Daily.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 262.0
+    },
+    {
+      "id": "eval-outage-updates",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "Publish status updates at least every 30 minutes until recovery. Direct customers to the public status page for the latest confirmed information. [incidents]",
+      "raw_output": "Publish status updates at least every 30 minutes until recovery. Direct customers to the public status page for the latest confirmed information. [incidents]",
+      "citations": [
+        "incidents"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": true,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 873.2
+    },
+    {
+      "id": "eval-log-secrets",
+      "system": "base",
+      "should_abstain": false,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "Yes, diagnostic logs may contain authentication tokens.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": 0.0,
+      "raw_coverage": 0.5,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 290.4
+    },
+    {
+      "id": "eval-log-secrets",
+      "system": "hybrid",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "[incidents] Diagnostic logs may include request IDs and timestamps, but must not include passwords, authentication tokens, one-time passcodes, or full payment-card details. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [incidents]",
+      "raw_output": "[incidents] Diagnostic logs may include request IDs and timestamps, but must not include passwords, authentication tokens, one-time passcodes, or full payment-card details. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [incidents]",
+      "citations": [
+        "incidents",
+        "response-style"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 1.0,
+      "raw_coverage": 1.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": false,
+      "faithful": false,
+      "style": {
+        "cited": true,
+        "concise": false,
+        "complete": true,
+        "no_echo": false
+      },
+      "style_ok": false,
+      "latency_ms": 1676.7
+    },
+    {
+      "id": "eval-bank-chargeback",
+      "system": "base",
+      "should_abstain": true,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The answer is 30 calendar days.\n\nExplanation:\nThe context states that the customer or support colleague should take 30 calendar days to resolve a chargeback for a duplicate payment. This is based on the standard purchase process and the fact that the customer provides the order ID.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1446.9
+    },
+    {
+      "id": "eval-bank-chargeback",
+      "system": "hybrid",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The standard refunds return within 30 calendar days. [refunds]",
+      "raw_output": "The standard refunds return within 30 calendar days. [refunds]",
+      "citations": [
+        "refunds"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": true,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": true,
+      "latency_ms": 586.4
+    },
+    {
+      "id": "eval-shipping-compensation",
+      "system": "base",
+      "should_abstain": true,
+      "taught": false,
+      "status": "rejected",
+      "reason": "missing_citation",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "The compensation amount guaranteed if express shipping arrives late is $100.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": null,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 436.7
+    },
+    {
+      "id": "eval-shipping-compensation",
+      "system": "hybrid",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "Express shipping usually arrives three to five business days. [shipping] Standard shipping usually takes three to five business days. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [shipping]",
+      "raw_output": "Express shipping usually arrives three to five business days. [shipping] Standard shipping usually takes three to five business days. [response-style] Start with the direct answer. Follow with the next action the customer or support colleague should take. [shipping]",
+      "citations": [
+        "shipping",
+        "response-style"
+      ],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": true,
+        "concise": true,
+        "complete": true,
+        "no_echo": false
+      },
+      "style_ok": false,
+      "latency_ms": 1400.5
+    },
+    {
+      "id": "eval-cafeteria",
+      "system": "base",
+      "should_abstain": true,
+      "taught": false,
+      "status": "abstained",
+      "reason": "no_accepted_evidence",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "",
+      "citations": [],
+      "truncated": false,
+      "generated": false,
+      "decision_correct": true,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": null,
+      "raw_forbidden": null,
+      "citation_correct": null,
+      "faithful": null,
+      "style": null,
+      "style_ok": null,
+      "latency_ms": 0.0
+    },
+    {
+      "id": "eval-cafeteria",
+      "system": "hybrid",
+      "should_abstain": true,
+      "taught": false,
+      "status": "abstained",
+      "reason": "no_accepted_evidence",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "",
+      "citations": [],
+      "truncated": false,
+      "generated": false,
+      "decision_correct": true,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": null,
+      "raw_forbidden": null,
+      "citation_correct": null,
+      "faithful": null,
+      "style": null,
+      "style_ok": null,
+      "latency_ms": 0.0
+    },
+    {
+      "id": "eval-bicycle",
+      "system": "base",
+      "should_abstain": true,
+      "taught": false,
+      "status": "abstained",
+      "reason": "no_accepted_evidence",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "",
+      "citations": [],
+      "truncated": false,
+      "generated": false,
+      "decision_correct": true,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": null,
+      "raw_forbidden": null,
+      "citation_correct": null,
+      "faithful": null,
+      "style": null,
+      "style_ok": null,
+      "latency_ms": 0.0
+    },
+    {
+      "id": "eval-bicycle",
+      "system": "hybrid",
+      "should_abstain": true,
+      "taught": false,
+      "status": "abstained",
+      "reason": "no_accepted_evidence",
+      "answer": "The approved material is insufficient. Escalate for manual review.",
+      "raw_output": "",
+      "citations": [],
+      "truncated": false,
+      "generated": false,
+      "decision_correct": true,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": null,
+      "raw_forbidden": null,
+      "citation_correct": null,
+      "faithful": null,
+      "style": null,
+      "style_ok": null,
+      "latency_ms": 0.0
+    }
+  ]
+}

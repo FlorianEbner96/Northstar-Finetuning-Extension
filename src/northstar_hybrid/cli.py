@@ -8,8 +8,9 @@ import click
 from .adapter import load_for_inference, verify_adapter
 from .calibration import retrieve_ungated, run_grid, select
 from .config import Settings
-from .datasets import inspect_data, load_cases
+from .datasets import inspect_data, load_cases, load_training, taught_cases
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
+from .evaluation import evaluate as run_evaluation
 from .generation import LocalGenerator
 from .indexing import build_index
 from .ingestion import chunk_documents, load_documents
@@ -288,3 +289,50 @@ def ask(question: str, systems: tuple[str, ...], as_json: bool) -> None:
             click.echo(f"  model said: {a.raw_output}")
         if a.citations:
             click.echo(f"  citations: {a.citations}")
+
+
+@cli.command()
+@click.option(
+    "--system", "systems", type=click.Choice(SYSTEMS), multiple=True,
+    default=("base", "hybrid"), show_default=True, help="Systems to compare (repeatable).",
+)
+def evaluate(systems: tuple[str, ...]) -> None:
+    """Run the held-out cases.json through every system and write reports/evaluation.json."""
+
+    settings = Settings.from_env()
+    report = inspect_data(settings)
+    if not report.ok:
+        raise click.ClickException("Data validation failed; run `inspect-data` first.")
+    verify_adapter(settings)  # fail before any work if the adapter does not match
+    cases = load_cases(settings.cases_file)
+    taught = taught_cases(load_training(settings.training_file), cases)
+
+    generators: dict[str, LocalGenerator] = {}
+    for model in dict.fromkeys(model_for(s) for s in systems):
+        generators[model] = LocalGenerator(settings, with_adapter=model == "hybrid")
+    pipeline = Pipeline.build(settings, _dense_encoder(settings, smoke=False))
+    try:
+        result = run_evaluation(
+            pipeline, cases, {s: generators[model_for(s)] for s in dict.fromkeys(systems)},
+            taught=taught,
+            cases_file=settings.cases_file.relative_to(settings.project_root).as_posix(),
+            log=click.echo,
+        )
+    finally:
+        pipeline.close()
+
+    r = result.retrieval
+    click.echo(f"Retrieval (once, {r.n_cases} cases): recall@{settings.top_k} "
+               f"{r.recall_at_k:.3f}  MRR {r.mrr:.3f}  gate accuracy {r.gate_accuracy:.3f}")
+    fields = ("decision_accuracy", "coverage", "raw_coverage", "forbidden_hits",
+              "citation_correctness", "faithfulness", "style_compliance", "truncated",
+              "mean_latency_ms")
+    click.echo(f"{'system':<8}{'subset':<18}" + "".join(f"{f[:12]:>13}" for f in fields))
+    for summary in result.summaries:
+        cells = (getattr(summary, f) for f in fields)
+        click.echo(f"{summary.system:<8}{summary.subset:<18}" + "".join(
+            f"{'n/a' if v is None else round(v, 3):>13}" for v in cells))
+    settings.reports_dir.mkdir(exist_ok=True)
+    out = settings.reports_dir / "evaluation.json"
+    out.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    click.echo(f"Wrote {out.relative_to(settings.project_root).as_posix()}")

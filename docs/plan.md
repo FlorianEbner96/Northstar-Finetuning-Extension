@@ -32,6 +32,12 @@ The `solution/` folder is not used, not even as guidance.
   is a candidate follow-up experiment, never a choice made on `cases.json`.
 - **Answer status:** `answered`, `abstained`, `rejected` (citations not in the
   retrieved evidence), plus a `truncated` flag.
+- **Scoring:** a `rejected` answer is a wrong decision for supported and unsupported
+  cases alike. Required-term coverage is scored on the delivered answer (0 when
+  rejected) and, separately, on the raw model output, to tell content failures from
+  format failures. The cases whose required terms the training data already teaches
+  (`taught_cases`) are reported both included and excluded. The full rubric is in the
+  `evaluation.py` docstring.
 
 ## Risks To Watch
 
@@ -85,7 +91,7 @@ The `solution/` folder is not used, not even as guidance.
 
 ### M4 Benchmark And Decision
 
-12. [ ] Retrieval metrics once (recall@k, MRR). Per system: required-term coverage,
+12. [x] Retrieval metrics once (recall@k, MRR). Per system: required-term coverage,
     forbidden terms, citation faithfulness, style compliance, decision accuracy,
     latency.
 13. [ ] Bonus: no-RAG baseline; optional LLM judge as a separate metric with a no-key

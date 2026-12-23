@@ -182,18 +182,26 @@ def question_overlap(
     return issues, sorted(pairs, reverse=True)
 
 
-def check_separation(examples: list[TrainingExample], cases: list[EvalCase]) -> list[Issue]:
-    issues, _ = question_overlap([(e.id, e.question) for e in examples],
-                                 [(c.id, c.question) for c in cases], "training")
-    # Scenario leakage: a training answer on the same source already contains every
-    # required term, so a correct held-out answer may be recall rather than evidence use.
+def taught_cases(examples: list[TrainingExample], cases: list[EvalCase]) -> dict[str, list[str]]:
+    """Evaluation cases whose required terms a training answer on the same source already
+    contains: a correct held-out answer may be recall rather than evidence use."""
+
+    taught: dict[str, list[str]] = {}
     for c in cases:
         for ex in examples:
             answer = ex.answer.lower()
             if (set(c.expected_sources) & set(ex.reference_ids) and c.required_terms
                     and all(t.lower() in answer for t in c.required_terms)):
-                issues.append(Issue("warning", c.id,
-                                    f"training answer {ex.id} already contains all required terms"))
+                taught.setdefault(c.id, []).append(ex.id)
+    return taught
+
+
+def check_separation(examples: list[TrainingExample], cases: list[EvalCase]) -> list[Issue]:
+    issues, _ = question_overlap([(e.id, e.question) for e in examples],
+                                 [(c.id, c.question) for c in cases], "training")
+    for case_id, train_ids in taught_cases(examples, cases).items():
+        issues += [Issue("warning", case_id, f"training answer {t} already contains all "
+                         "required terms") for t in train_ids]
     return issues
 
 
