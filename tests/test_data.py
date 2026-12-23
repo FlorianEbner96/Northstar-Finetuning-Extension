@@ -64,6 +64,7 @@ def test_supplied_data_has_no_errors(report):
         "evaluation_cases": 14,
         "evaluation_supported": 10,
         "evaluation_unsupported": 4,
+        "calibration_cases": 22,
     }
 
 

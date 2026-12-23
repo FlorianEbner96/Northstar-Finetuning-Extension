@@ -52,7 +52,7 @@ The `solution/` folder is not used, not even as guidance.
 3. [x] Port ingestion, encoders (MiniLM + BM25) and the Qdrant store. CLI `index`
    with a sample chunk.
 4. [x] Retriever with RRF, top-k and gate (dense >= x and BM25 > 0).
-5. [ ] Write `data/calibration/calibration.json` (rephrased supported questions,
+5. [x] Write `data/calibration/calibration.json` (rephrased supported questions,
    off-topic and near-domain unsupported ones), run the threshold grid, **freeze**
    the threshold and document the hypothesis.
 

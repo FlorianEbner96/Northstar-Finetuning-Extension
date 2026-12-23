@@ -31,6 +31,14 @@ def test_default_models_are_pinned(tmp_path):
     assert settings.embedding_revision == DEFAULT_EMBEDDING_REVISION
 
 
+def test_frozen_gate_thresholds(tmp_path):
+    # Chosen on data/calibration/calibration.json (reports/calibration.json); changing
+    # them requires re-running calibration, never tuning on cases.json.
+    settings = Settings.from_env(tmp_path)
+
+    assert (settings.min_dense_score, settings.min_bm25_score) == (0.50, 0.0)
+
+
 def test_other_model_drops_pinned_revision(monkeypatch, tmp_path):
     monkeypatch.setenv("BASE_MODEL", "HuggingFaceTB/SmolLM2-360M-Instruct")
 

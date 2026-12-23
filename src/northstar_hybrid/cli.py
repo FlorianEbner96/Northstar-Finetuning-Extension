@@ -5,11 +5,12 @@ from collections import Counter
 
 import click
 
+from .calibration import retrieve_ungated, run_grid, select
 from .config import Settings
-from .datasets import inspect_data
+from .datasets import inspect_data, load_cases
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
 from .indexing import build_index
-from .retrieval import Retriever, accepted_hits
+from .retrieval import Retriever, accepted_hits, passes_gate
 
 
 def _dense_encoder(settings: Settings, smoke: bool) -> DenseEncoder:
@@ -108,3 +109,81 @@ def retrieve(question: str, mode: str, smoke: bool) -> None:
         f"Decision: answer from {[h.chunk_id for h in accepted]}" if accepted
         else "Decision: abstain (no accepted evidence)"
     )
+
+
+@cli.command()
+@click.option(
+    "--cases", "cases_path", default="data/calibration/calibration.json", show_default=True,
+    help="Labelled cases to calibrate on (never the held-out evaluation set).",
+)
+@click.option("--smoke", is_flag=True, help="Offline hash encoder; does not write the report.")
+def calibrate(cases_path: str, smoke: bool) -> None:
+    """Score a grid of gate thresholds on the calibration set and suggest the best pair."""
+
+    settings = Settings.from_env()
+    path = (settings.project_root / cases_path).resolve()
+    if path == settings.cases_file.resolve():
+        raise click.UsageError(
+            "Refusing to calibrate on the held-out cases.json: thresholds are chosen on "
+            "data/calibration/calibration.json and frozen before the evaluation."
+        )
+    cases = load_cases(path)
+    dense = _dense_encoder(settings, smoke)
+    store, _, sparse = build_index(settings, dense)
+    try:
+        hits_by_case = retrieve_ungated(Retriever(store, dense, sparse, settings), cases)
+    finally:
+        store.close()
+    rows = run_grid(cases, hits_by_case)
+    chosen = select(rows)
+
+    bm25_values = sorted({r.min_bm25 for r in rows})
+    click.echo("Weighted errors (2 x false answers + false abstentions + wrong evidence):")
+    click.echo("  dense \\ bm25 " + "".join(f"{b:>6}" for b in bm25_values))
+    for value in sorted({r.min_dense for r in rows}):
+        cells = {r.min_bm25: r.errors for r in rows if r.min_dense == value}
+        click.echo(f"  {value:>12.2f} " + "".join(f"{cells[b]:>6}" for b in bm25_values))
+
+    per_case = []
+    click.echo("Per case (best leg scores in the top-k):")
+    for case in cases:
+        hits = hits_by_case[case.id]
+        accepted = [h.chunk_id for h in hits
+                    if passes_gate(h, chosen.min_dense, chosen.min_bm25)]
+        item = {
+            "id": case.id,
+            "should_abstain": case.should_abstain,
+            "expected_sources": case.expected_sources,
+            "top_dense": round(max((h.dense_score for h in hits), default=0.0), 4),
+            "top_bm25": round(max((h.bm25_score for h in hits), default=0.0), 4),
+            "accepted_at_selected": accepted,
+        }
+        per_case.append(item)
+        expected = "abstain" if case.should_abstain else "answer "
+        decision = "answer " if accepted else "abstain"
+        click.echo(
+            f"  {case.id:<28} expected {expected} top dense {item['top_dense']:.3f}"
+            f"  top bm25 {item['top_bm25']:5.2f}  -> {decision} {accepted}"
+        )
+    click.echo(
+        f"Selected: MIN_DENSE_SCORE={chosen.min_dense}  MIN_BM25_SCORE={chosen.min_bm25}  "
+        f"(false answers {chosen.false_answers}, false abstentions {chosen.false_abstentions}, "
+        f"wrong evidence {chosen.wrong_evidence}, accepted precision {chosen.accepted_precision})"
+    )
+    if smoke:
+        return
+    settings.reports_dir.mkdir(exist_ok=True)
+    out = settings.reports_dir / "calibration.json"
+    payload = {
+        "cases_file": path.relative_to(settings.project_root).as_posix(),
+        "embedding_model": dense.name,
+        "top_k": settings.top_k,
+        "rrf_k": settings.rrf_k,
+        "dense_grid": sorted({r.min_dense for r in rows}),
+        "bm25_grid": bm25_values,
+        "selected": chosen.model_dump(),
+        "per_case": per_case,
+        "rows": [r.model_dump() for r in rows],
+    }
+    out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    click.echo(f"Wrote {out.relative_to(settings.project_root).as_posix()}")

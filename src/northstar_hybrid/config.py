@@ -39,8 +39,9 @@ class Settings:
     top_k: int = 3
     candidate_k: int = 25
     rrf_k: int = 60
-    # Evidence gate. Placeholder values until M1 calibration freezes them.
-    min_dense_score: float = 0.30
+    # Evidence gate, frozen after calibration on data/calibration/calibration.json
+    # (reports/calibration.json, docs/threshold-calibration.md). Never tune on cases.json.
+    min_dense_score: float = 0.50
     min_bm25_score: float = 0.0
     # Generation
     max_sequence_length: int = 256
@@ -111,7 +112,7 @@ class Settings:
             top_k=int(env("TOP_K") or 3),
             candidate_k=int(env("CANDIDATE_K") or 25),
             rrf_k=int(env("RRF_K") or 60),
-            min_dense_score=float(env("MIN_DENSE_SCORE") or 0.30),
+            min_dense_score=float(env("MIN_DENSE_SCORE") or 0.50),
             min_bm25_score=float(env("MIN_BM25_SCORE") or 0.0),
             max_sequence_length=int(env("MAX_SEQUENCE_LENGTH") or 256),
             max_new_tokens=int(env("MAX_NEW_TOKENS") or 80),

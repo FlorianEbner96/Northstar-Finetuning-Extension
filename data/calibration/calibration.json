@@ -1,0 +1,178 @@
+[
+  {
+    "id": "cal-refund-method",
+    "question": "Where does the money go once a standard purchase refund is approved?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["original payment method"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-refund-order-id",
+    "question": "What must a customer provide to have a standard purchase refunded in the first month?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["order ID"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-duplicate-reviewer",
+    "question": "Which team reviews a complete duplicate charge request?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["Finance"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-recovery-email",
+    "question": "Which detail should support ask for before sending an account recovery link?",
+    "expected_sources": ["account-security"],
+    "required_terms": ["registered email"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-unknown-device",
+    "question": "Someone signed in to my account from an unknown device. Which steps are recommended?",
+    "expected_sources": ["account-security"],
+    "required_terms": ["multi-factor authentication"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-card-number",
+    "question": "Is support allowed to accept a customer's full card number?",
+    "expected_sources": ["account-security"],
+    "required_terms": ["never"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-status-page",
+    "question": "Where can customers see the latest confirmed information while the service is down?",
+    "expected_sources": ["incidents"],
+    "required_terms": ["status page"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-log-request-ids",
+    "question": "Can request IDs and timestamps be included in diagnostic logs?",
+    "expected_sources": ["incidents"],
+    "required_terms": ["request IDs"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-express-time",
+    "question": "How fast is express delivery?",
+    "expected_sources": ["shipping"],
+    "required_terms": ["one to two business days"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-address-deadline",
+    "question": "Until which point can a customer still change the delivery address?",
+    "expected_sources": ["shipping"],
+    "required_terms": ["before the warehouse packs"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-monthly-access",
+    "question": "If I cancel my monthly plan, do I lose access right away?",
+    "expected_sources": ["subscriptions"],
+    "required_terms": ["end of the paid billing period"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-pause-start",
+    "question": "On which date does a subscription pause begin?",
+    "expected_sources": ["subscriptions"],
+    "required_terms": ["date selected by the customer"],
+    "forbidden_terms": [],
+    "should_abstain": false
+  },
+  {
+    "id": "cal-gift-wrapping",
+    "question": "Do you offer gift wrapping for shipped orders?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-annual-price",
+    "question": "What does the annual subscription cost per year?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-international-shipping",
+    "question": "Which countries does Northstar ship to internationally?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-change-email",
+    "question": "How do I change the email address on my account?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-ticket-transfer",
+    "question": "Can a workshop ticket be transferred to another person?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-upload-size",
+    "question": "What is the maximum file size for the secure upload portal?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-office-hours",
+    "question": "What time does the office open on Saturdays?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-football",
+    "question": "Who won the football match last night?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-pasta",
+    "question": "Can you recommend a good pasta recipe?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  },
+  {
+    "id": "cal-job-application",
+    "question": "How do I apply for a job at Northstar?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true
+  }
+]

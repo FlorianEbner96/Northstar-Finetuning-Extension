@@ -14,7 +14,7 @@ OFF_TOPIC = "Is the weather nice today?"
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings.from_env(tmp_path)  # defaults: top_k=3, candidate_k=25
+    return Settings.from_env(tmp_path)  # defaults: top_k=3, candidate_k=25, min_dense=0.50
 
 
 @pytest.fixture
@@ -77,7 +77,8 @@ def test_gate_threshold_overrides(retriever):
 
 
 def test_on_topic_question_is_accepted(retriever):
-    hits = retriever.retrieve(EXPRESS)
+    # Hash test vectors score lower than MiniLM (0.47 here), so set the floor explicitly.
+    hits = retriever.retrieve(EXPRESS, min_dense_score=0.3)
 
     assert [h.chunk_id for h in accepted_hits(hits)] == ["shipping-0"]
 
@@ -99,7 +100,8 @@ def test_unknown_mode_rejected(retriever):
         retriever.retrieve(EXPRESS, mode="fuzzy")
 
 
-def test_retrieve_command_shows_gate_decision():
+def test_retrieve_command_shows_gate_decision(monkeypatch):
+    monkeypatch.setenv("MIN_DENSE_SCORE", "0.3")  # hash encoder scale, see above
     runner = CliRunner()
 
     supported = runner.invoke(cli, ["retrieve", EXPRESS, "--smoke"])
