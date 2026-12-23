@@ -43,8 +43,9 @@ class Settings:
     # (reports/calibration.json, docs/threshold-calibration.md). Never tune on cases.json.
     min_dense_score: float = 0.50
     min_bm25_score: float = 0.0
-    # Generation
-    max_sequence_length: int = 256
+    # Hard cap on tokens: training example, or inference prompt + MAX_NEW_TOKENS.
+    # The worst-case inference prompt (3 longest chunks + style line) is 300 tokens.
+    max_sequence_length: int = 384
     max_new_tokens: int = 80
     # LoRA training
     train_epochs: int = 8
@@ -114,7 +115,7 @@ class Settings:
             rrf_k=int(env("RRF_K") or 60),
             min_dense_score=float(env("MIN_DENSE_SCORE") or 0.50),
             min_bm25_score=float(env("MIN_BM25_SCORE") or 0.0),
-            max_sequence_length=int(env("MAX_SEQUENCE_LENGTH") or 256),
+            max_sequence_length=int(env("MAX_SEQUENCE_LENGTH") or 384),
             max_new_tokens=int(env("MAX_NEW_TOKENS") or 80),
             train_epochs=int(env("TRAIN_EPOCHS") or 8),
             learning_rate=float(env("LEARNING_RATE") or 2e-4),

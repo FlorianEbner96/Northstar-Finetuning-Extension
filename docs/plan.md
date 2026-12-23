@@ -21,6 +21,11 @@ The `solution/` folder is not used, not even as guidance.
 - **Prompt format:** evidence is rendered exactly like the training contexts
   (`[doc_id] text`, one line per chunk) inside the native chat template. One shared
   `prompts.py` is used by training, baseline RAG and hybrid RAG.
+- **Response style in the prompt:** the full `response-style` document is appended as
+  the last `[response-style]` context line for every question and both systems,
+  mirroring the training contexts (retrieved style chunks are not repeated).
+- **Sequence length:** `MAX_SEQUENCE_LENGTH=384` caps a training example or an
+  inference prompt plus `MAX_NEW_TOKENS` (worst-case prompt measured at 300 tokens).
 - **Answer status:** `answered`, `abstained`, `rejected` (citations not in the
   retrieved evidence), plus a `truncated` flag.
 
@@ -58,7 +63,7 @@ The `solution/` folder is not used, not even as guidance.
 
 ### M2 Adapter Training
 
-6. [ ] `prompts.py`: one system prompt, evidence as `[doc_id] text`, native chat
+6. [x] `prompts.py`: one system prompt, evidence as `[doc_id] text`, native chat
    template.
 7. [ ] `training.py`: response-only masking, LoRA, optimisation loop, loss history,
    trainable/total parameters, adapter + `training_summary.json` (SHA-256, revision,
