@@ -51,7 +51,7 @@ The `solution/` folder is not used, not even as guidance.
    training/evaluation overlap check (exact and near-duplicate). CLI `inspect-data`.
 3. [x] Port ingestion, encoders (MiniLM + BM25) and the Qdrant store. CLI `index`
    with a sample chunk.
-4. [ ] Retriever with RRF, top-k and gate (dense >= x and BM25 > 0).
+4. [x] Retriever with RRF, top-k and gate (dense >= x and BM25 > 0).
 5. [ ] Write `data/calibration/calibration.json` (rephrased supported questions,
    off-topic and near-domain unsupported ones), run the threshold grid, **freeze**
    the threshold and document the hypothesis.
@@ -87,5 +87,6 @@ The `solution/` folder is not used, not even as guidance.
 
 ### M5 Wrap-Up
 
-15. [ ] README (architecture, commands, results, answers to the five questions), CI
-    workflow, remove `solution/`.
+15. [ ] Rewrite the README (architecture, commands, results, answers to the five
+    questions), CI workflow, delete `solution/` and `project-description.md` (and
+    update links that point to them, e.g. in this plan).

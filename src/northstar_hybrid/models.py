@@ -27,7 +27,9 @@ class Hit(Chunk):
 
     rrf_score: float = 0.0
     dense_score: float = 0.0
+    dense_rank: int | None = None
     bm25_score: float = 0.0
+    bm25_rank: int | None = None
     accepted: bool = False
 
 

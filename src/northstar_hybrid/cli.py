@@ -9,6 +9,7 @@ from .config import Settings
 from .datasets import inspect_data
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
 from .indexing import build_index
+from .retrieval import Retriever, accepted_hits
 
 
 def _dense_encoder(settings: Settings, smoke: bool) -> DenseEncoder:
@@ -75,3 +76,35 @@ def index(smoke: bool) -> None:
         click.echo(json.dumps(chunks[0].model_dump(), indent=2))
     finally:
         store.close()
+
+
+@cli.command()
+@click.argument("question")
+@click.option("--mode", type=click.Choice(["hybrid", "dense", "bm25"]), default="hybrid")
+@click.option("--smoke", is_flag=True, help="Use the offline hash encoder (tests only).")
+def retrieve(question: str, mode: str, smoke: bool) -> None:
+    """Show the top-k evidence for QUESTION and the gate decision (no generation)."""
+
+    settings = Settings.from_env()
+    dense = _dense_encoder(settings, smoke)
+    store, _, sparse = build_index(settings, dense)
+    try:
+        hits = Retriever(store, dense, sparse, settings).retrieve(question, mode)
+    finally:
+        store.close()
+    click.echo(
+        f"mode={mode} top_k={settings.top_k} gate: dense >= {settings.min_dense_score} "
+        f"and bm25 > {settings.min_bm25_score}"
+    )
+    for hit in hits:
+        verdict = "accepted" if hit.accepted else "rejected"
+        click.echo(
+            f"  {hit.chunk_id:<22} rrf={hit.rrf_score:.4f} dense={hit.dense_score:.3f} "
+            f"(#{hit.dense_rank}) bm25={hit.bm25_score:.2f} (#{hit.bm25_rank})  {verdict}"
+        )
+        click.echo(f"      {hit.text}")
+    accepted = accepted_hits(hits)
+    click.echo(
+        f"Decision: answer from {[h.chunk_id for h in accepted]}" if accepted
+        else "Decision: abstain (no accepted evidence)"
+    )
