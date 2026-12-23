@@ -137,3 +137,13 @@ def test_summaries_include_and_exclude_taught_cases(pipeline):
 
     held_out = summaries["hybrid", "excluding_taught"]
     assert (held_out.n_cases, held_out.coverage, held_out.n_generated) == (1, None, 0)
+
+
+def test_no_rag_is_scored_without_citation_correctness(pipeline):
+    generators = {"no-rag": ScriptedGenerator("Express takes one to two business days.")}
+    result = evaluate(pipeline, [EXPRESS], generators, taught={}, cases_file="test")
+    row = result.rows[0]
+
+    assert (row.status, row.coverage, row.citation_correct) == ("answered", 1.0, None)
+    assert row.faithful is False and row.style["cited"] is False
+    assert result.retrieval.recall_at_k == 1.0  # retrieval is still measured once

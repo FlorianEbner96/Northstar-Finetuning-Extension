@@ -30,6 +30,8 @@ ENV_VARS = (
     "LORA_ALPHA",
     "LORA_DROPOUT",
     "VECTOR_STORAGE_PATH",
+    "JUDGE_MODEL",
+    "GROQ_API_KEY",
 )
 
 

@@ -8,12 +8,19 @@ import click
 from .adapter import load_for_inference, verify_adapter
 from .calibration import retrieve_ungated, run_grid, select
 from .config import Settings
-from .datasets import inspect_data, load_cases, load_training, taught_cases
+from .datasets import (
+    inspect_data,
+    knowledge_base_texts,
+    load_cases,
+    load_training,
+    taught_cases,
+)
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
 from .evaluation import evaluate as run_evaluation
 from .generation import LocalGenerator
 from .indexing import build_index
 from .ingestion import chunk_documents, load_documents
+from .judge import GroqJudge
 from .pipeline import SYSTEMS, Pipeline, model_for
 from .prompts import format_context, render_prompt, style_guidance
 from .retrieval import Retriever, accepted_hits, passes_gate
@@ -296,7 +303,9 @@ def ask(question: str, systems: tuple[str, ...], as_json: bool) -> None:
     "--system", "systems", type=click.Choice(SYSTEMS), multiple=True,
     default=("base", "hybrid"), show_default=True, help="Systems to compare (repeatable).",
 )
-def evaluate(systems: tuple[str, ...]) -> None:
+@click.option("--judge", "use_judge", is_flag=True,
+              help="Also grade answers with the optional LLM judge (needs GROQ_API_KEY).")
+def evaluate(systems: tuple[str, ...], use_judge: bool) -> None:
     """Run the held-out cases.json through every system and write reports/evaluation.json."""
 
     settings = Settings.from_env()
@@ -306,6 +315,10 @@ def evaluate(systems: tuple[str, ...]) -> None:
     verify_adapter(settings)  # fail before any work if the adapter does not match
     cases = load_cases(settings.cases_file)
     taught = taught_cases(load_training(settings.training_file), cases)
+    try:
+        judge = GroqJudge(settings.judge_model) if use_judge else None
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
 
     generators: dict[str, LocalGenerator] = {}
     for model in dict.fromkeys(model_for(s) for s in systems):
@@ -315,6 +328,8 @@ def evaluate(systems: tuple[str, ...]) -> None:
         result = run_evaluation(
             pipeline, cases, {s: generators[model_for(s)] for s in dict.fromkeys(systems)},
             taught=taught,
+            judge=judge,
+            policies=knowledge_base_texts(settings.knowledge_base_dir),
             cases_file=settings.cases_file.relative_to(settings.project_root).as_posix(),
             log=click.echo,
         )
@@ -326,7 +341,8 @@ def evaluate(systems: tuple[str, ...]) -> None:
                f"{r.recall_at_k:.3f}  MRR {r.mrr:.3f}  gate accuracy {r.gate_accuracy:.3f}")
     fields = ("decision_accuracy", "coverage", "raw_coverage", "forbidden_hits",
               "citation_correctness", "faithfulness", "style_compliance", "truncated",
-              "mean_latency_ms")
+              "mean_latency_ms") + (("judge_correct", "judge_correct_raw",
+                                     "judge_unsupported_raw") if judge else ())
     click.echo(f"{'system':<8}{'subset':<18}" + "".join(f"{f[:12]:>13}" for f in fields))
     for summary in result.summaries:
         cells = (getattr(summary, f) for f in fields)

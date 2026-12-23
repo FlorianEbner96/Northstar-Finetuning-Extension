@@ -54,6 +54,8 @@ class Settings:
     lora_r: int = 8
     lora_alpha: int = 16
     lora_dropout: float = 0.05
+    # Optional LLM judge (Groq); the API key is read from GROQ_API_KEY, never stored here.
+    judge_model: str = "openai/gpt-oss-20b"
 
     def __post_init__(self) -> None:
         if self.top_k < 1 or self.candidate_k < self.top_k or self.rrf_k < 1:
@@ -123,4 +125,5 @@ class Settings:
             lora_r=int(env("LORA_R") or 8),
             lora_alpha=int(env("LORA_ALPHA") or 16),
             lora_dropout=float(env("LORA_DROPOUT") or 0.05),
+            judge_model=env("JUDGE_MODEL") or "openai/gpt-oss-20b",
         )

@@ -18,7 +18,8 @@ Per system:
 - forbidden terms (all generated rows): a `forbidden_terms` phrase appears in the
   delivered answer (and, separately, in the raw output). Literal: a paraphrase of a
   forbidden claim is not caught.
-- citation correctness (answered supported cases): every citation is an expected source.
+- citation correctness (answered supported cases): at least one citation, and every
+  citation is an expected source. Not applicable to `no-rag`, which has nothing to cite.
 - faithfulness (answered cases): every cited span shares at least
   SUPPORT_MIN_OVERLAP of its content words with the text of the sources it cites, and
   no content words are left after the last citation. A proxy: it cannot see a negation
@@ -27,6 +28,14 @@ Per system:
   source, has at most MAX_STYLE_WORDS words, was not truncated, and does not echo the
   prompt or the response-style instructions.
 - latency: generation + validation per answer (the shared retrieval is timed once).
+
+`no-rag` (bonus baseline: base model, question only) is scored with the same rubric.
+Without evidence, none of its answers can be grounded, so its faithfulness and the
+`cited` style check are 0 by construction; coverage and forbidden terms show what
+the model knows on its own.
+
+Optional LLM judge (`judge.py`, only with `--judge` and a key): a separate metric,
+never mixed into the rubric above.
 
 Cases whose required terms a training answer already contains (`taught_cases`, see
 docs/data-quality.md) are reported in every aggregate both included and excluded.
@@ -40,6 +49,7 @@ from pydantic import BaseModel
 
 from .encoders import tokenize
 from .generation import CITATION_PATTERN, citations_in
+from .judge import JUDGE_PROMPT_VERSION, GroqJudge
 from .models import Answer, EvalCase, Hit, Status, System
 from .pipeline import Generator, Pipeline
 from .prompts import STYLE_SOURCE_ID
@@ -175,6 +185,11 @@ class AnswerRow(BaseModel):
     style: dict[str, bool] | None
     style_ok: bool | None
     latency_ms: float
+    # Optional LLM judge (None when not run or not applicable)
+    judge_correct: bool | None = None  # delivered answer; abstained/rejected -> False
+    judge_correct_raw: bool | None = None
+    judge_unsupported_raw: bool | None = None
+    judge_reason: str | None = None
 
 
 class RetrievalSummary(BaseModel):
@@ -208,9 +223,15 @@ class SystemSummary(BaseModel):
     mean_latency_ms: float
     median_latency_ms: float
     max_latency_ms: float
+    n_judged: int = 0
+    judge_correct: float | None = None
+    judge_correct_raw: float | None = None
+    judge_unsupported_raw: float | None = None
 
 
 class Evaluation(BaseModel):
+    judge_model: str | None = None
+    judge_prompt_version: str | None = None
     cases_file: str
     taught_cases: dict[str, list[str]]
     retrieval: RetrievalSummary
@@ -269,8 +290,9 @@ def score_answer(case: EvalCase, answer: Answer, style_text: str, taught: bool) 
         raw_coverage=term_coverage(answer.raw_output, case.required_terms) if supported else None,
         forbidden=has_forbidden(delivered, case.forbidden_terms) if generated else None,
         raw_forbidden=has_forbidden(answer.raw_output, case.forbidden_terms) if generated else None,
-        citation_correct=(set(answer.citations) <= set(case.expected_sources))
-        if answered and supported else None,
+        citation_correct=(bool(answer.citations)
+                          and set(answer.citations) <= set(case.expected_sources))
+        if answered and supported and answer.system != "no-rag" else None,
         faithful=is_supported(answer.answer, cited_sources(answer.hits, style_text))
         if answered else None,
         style=style,
@@ -307,6 +329,10 @@ def summarize(rows: list[AnswerRow], system: System, subset: str) -> SystemSumma
         mean_latency_ms=round(mean(latencies), 1),
         median_latency_ms=round(median(latencies), 1),
         max_latency_ms=round(max(latencies), 1),
+        n_judged=sum(r.judge_correct_raw is not None for r in rows),
+        judge_correct=_mean([r.judge_correct for r in rows]),
+        judge_correct_raw=_mean([r.judge_correct_raw for r in rows]),
+        judge_unsupported_raw=_mean([r.judge_unsupported_raw for r in rows]),
     )
 
 
@@ -317,9 +343,15 @@ def evaluate(
     *,
     taught: dict[str, list[str]],
     cases_file: str,
+    judge: GroqJudge | None = None,
+    policies: dict[str, str] | None = None,
     log=lambda message: None,
 ) -> Evaluation:
-    """Retrieve each case once, answer it with every system, score with the rubric."""
+    """Retrieve each case once, answer it with every system, score with the rubric.
+
+    With `judge` (and `policies`: document ID -> full text), supported cases are also
+    graded by the LLM judge.
+    """
 
     retrieval_rows, rows = [], []
     for case in cases:
@@ -328,7 +360,10 @@ def evaluate(
         retrieval_rows.append(retrieval_row(case, hits, (time.perf_counter() - started) * 1000))
         for system, generator in generators.items():
             answer = pipeline.answer(case.question, system, generator, hits=hits)
-            rows.append(score_answer(case, answer, pipeline.style_text, case.id in taught))
+            row = score_answer(case, answer, pipeline.style_text, case.id in taught)
+            if judge and not case.should_abstain:
+                apply_judge(row, case, judge, policies or {})
+            rows.append(row)
             log(f"  {case.id:<28} {system:<7} {answer.status:<10} {answer.reason or ''}")
 
     supported = [r for r in retrieval_rows if not r.should_abstain]
@@ -343,6 +378,26 @@ def evaluate(
     summaries = [summarize(subset, system, name)
                  for system in generators
                  for name, subset in (("all", rows), ("excluding_taught", held_out))]
-    return Evaluation(cases_file=cases_file, taught_cases=taught, retrieval=retrieval,
+    return Evaluation(judge_model=judge.model if judge else None,
+                      judge_prompt_version=JUDGE_PROMPT_VERSION if judge else None,
+                      cases_file=cases_file, taught_cases=taught, retrieval=retrieval,
                       retrieval_rows=retrieval_rows, summaries=summaries, rows=rows)
+
+
+def apply_judge(row: AnswerRow, case: EvalCase, judge: GroqJudge,
+                policies: dict[str, str]) -> None:
+    """Grade the raw output once; the delivered verdict follows from the status."""
+
+    row.judge_correct = False
+    if not row.generated:
+        return
+    policy = "\n\n".join(f"[{s}] {policies[s]}" for s in case.expected_sources)
+    verdict = judge.grade(policy, case.question, row.raw_output)
+    if verdict is None:
+        row.judge_reason = "judge returned no valid verdict"
+        return
+    row.judge_correct_raw = verdict.correct
+    row.judge_unsupported_raw = verdict.unsupported_claim
+    row.judge_reason = verdict.reason
+    row.judge_correct = verdict.correct and row.status == "answered"
 

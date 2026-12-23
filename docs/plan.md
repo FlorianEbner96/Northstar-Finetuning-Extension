@@ -38,6 +38,14 @@ The `solution/` folder is not used, not even as guidance.
   format failures. The cases whose required terms the training data already teaches
   (`taught_cases`) are reported both included and excluded. The full rubric is in the
   `evaluation.py` docstring.
+- **No-RAG baseline:** the base model with the question alone (`--system no-rag`),
+  scored with the same rubric. It has nothing to cite, so citation correctness does not
+  apply and faithfulness is 0 by construction.
+- **LLM judge (optional):** Groq `openai/gpt-oss-20b` at temperature 0 with JSON output,
+  opt-in with `evaluate --judge` and `GROQ_API_KEY` (kept in the git-ignored `.env`).
+  It grades the raw output of supported cases against the full expected policy
+  documents (`correct`, `unsupported_claim`). It is reported in separate columns and
+  never feeds the rubric or any threshold.
 
 ## Risks To Watch
 
@@ -94,7 +102,7 @@ The `solution/` folder is not used, not even as guidance.
 12. [x] Retrieval metrics once (recall@k, MRR). Per system: required-term coverage,
     forbidden terms, citation faithfulness, style compliance, decision accuracy,
     latency.
-13. [ ] Bonus: no-RAG baseline; optional LLM judge as a separate metric with a no-key
+13. [x] Bonus: no-RAG baseline; optional LLM judge as a separate metric with a no-key
     path.
 14. [ ] `reports/evaluation_report.md`: configuration, aggregate table, per-case
     evidence, at least two failure analyses, threshold evidence, cost, and a

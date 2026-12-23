@@ -1,4 +1,6 @@
 {
+  "judge_model": "openai/gpt-oss-20b",
+  "judge_prompt_version": "judge/v1",
   "cases_file": "data/evaluation/cases.json",
   "taught_cases": {
     "eval-standard-shipping": [
@@ -14,7 +16,7 @@
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "gate_accuracy": 0.8571,
-    "mean_latency_ms": 5.9
+    "mean_latency_ms": 6.2
   },
   "retrieval_rows": [
     {
@@ -36,7 +38,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 7.2
+      "latency_ms": 6.2
     },
     {
       "id": "eval-duplicate-payment",
@@ -57,7 +59,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 5.8
+      "latency_ms": 6.0
     },
     {
       "id": "eval-authenticator",
@@ -78,7 +80,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 5.1
+      "latency_ms": 6.2
     },
     {
       "id": "eval-passport",
@@ -99,7 +101,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 6.0
+      "latency_ms": 6.2
     },
     {
       "id": "eval-packed-address",
@@ -120,7 +122,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 5.8
+      "latency_ms": 6.6
     },
     {
       "id": "eval-standard-shipping",
@@ -141,7 +143,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 7.5
+      "latency_ms": 5.9
     },
     {
       "id": "eval-annual-refund",
@@ -185,7 +187,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 6.6
+      "latency_ms": 6.1
     },
     {
       "id": "eval-outage-updates",
@@ -206,7 +208,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 6.1
+      "latency_ms": 5.9
     },
     {
       "id": "eval-log-secrets",
@@ -227,7 +229,7 @@
       "recall": 1.0,
       "rr": 1.0,
       "gate_correct": true,
-      "latency_ms": 5.1
+      "latency_ms": 6.3
     },
     {
       "id": "eval-bank-chargeback",
@@ -247,7 +249,7 @@
       "recall": null,
       "rr": null,
       "gate_correct": false,
-      "latency_ms": 6.1
+      "latency_ms": 6.7
     },
     {
       "id": "eval-shipping-compensation",
@@ -266,7 +268,7 @@
       "recall": null,
       "rr": null,
       "gate_correct": false,
-      "latency_ms": 5.0
+      "latency_ms": 5.8
     },
     {
       "id": "eval-cafeteria",
@@ -300,7 +302,7 @@
       "recall": null,
       "rr": null,
       "gate_correct": true,
-      "latency_ms": 4.4
+      "latency_ms": 6.5
     }
   ],
   "summaries": [
@@ -329,9 +331,13 @@
         "no_echo": 1.0
       },
       "truncated": 1,
-      "mean_latency_ms": 797.8,
-      "median_latency_ms": 509.1,
-      "max_latency_ms": 1958.1
+      "mean_latency_ms": 825.7,
+      "median_latency_ms": 551.2,
+      "max_latency_ms": 1953.5,
+      "n_judged": 10,
+      "judge_correct": 0.0,
+      "judge_correct_raw": 0.3,
+      "judge_unsupported_raw": 0.6
     },
     {
       "system": "base",
@@ -358,9 +364,13 @@
         "no_echo": 1.0
       },
       "truncated": 1,
-      "mean_latency_ms": 858.4,
-      "median_latency_ms": 530.5,
-      "max_latency_ms": 1958.1
+      "mean_latency_ms": 888.7,
+      "median_latency_ms": 551.2,
+      "max_latency_ms": 1953.5,
+      "n_judged": 8,
+      "judge_correct": 0.0,
+      "judge_correct_raw": 0.25,
+      "judge_unsupported_raw": 0.75
     },
     {
       "system": "hybrid",
@@ -387,9 +397,13 @@
         "no_echo": 0.75
       },
       "truncated": 1,
-      "mean_latency_ms": 1159.2,
-      "median_latency_ms": 1009.9,
-      "max_latency_ms": 2109.0
+      "mean_latency_ms": 1219.2,
+      "median_latency_ms": 1092.8,
+      "max_latency_ms": 2199.7,
+      "n_judged": 10,
+      "judge_correct": 0.6,
+      "judge_correct_raw": 0.7,
+      "judge_unsupported_raw": 0.1
     },
     {
       "system": "hybrid",
@@ -416,9 +430,79 @@
         "no_echo": 0.7
       },
       "truncated": 1,
-      "mean_latency_ms": 1178.8,
-      "median_latency_ms": 1009.9,
-      "max_latency_ms": 2109.0
+      "mean_latency_ms": 1242.5,
+      "median_latency_ms": 1092.8,
+      "max_latency_ms": 2199.7,
+      "n_judged": 8,
+      "judge_correct": 0.5,
+      "judge_correct_raw": 0.625,
+      "judge_unsupported_raw": 0.125
+    },
+    {
+      "system": "no-rag",
+      "subset": "all",
+      "n_cases": 14,
+      "answered": 14,
+      "abstained": 0,
+      "rejected": 0,
+      "decision_accuracy": 0.7143,
+      "coverage": 0.05,
+      "raw_coverage": 0.05,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 0,
+      "citation_correctness": null,
+      "n_answered": 14,
+      "faithfulness": 0.0,
+      "n_generated": 14,
+      "style_compliance": 0.0,
+      "style_parts": {
+        "cited": 0.0,
+        "concise": 0.7143,
+        "complete": 0.7143,
+        "no_echo": 1.0
+      },
+      "truncated": 4,
+      "mean_latency_ms": 905.8,
+      "median_latency_ms": 521.9,
+      "max_latency_ms": 2003.9,
+      "n_judged": 10,
+      "judge_correct": 0.3,
+      "judge_correct_raw": 0.3,
+      "judge_unsupported_raw": 0.6
+    },
+    {
+      "system": "no-rag",
+      "subset": "excluding_taught",
+      "n_cases": 12,
+      "answered": 12,
+      "abstained": 0,
+      "rejected": 0,
+      "decision_accuracy": 0.6667,
+      "coverage": 0.0625,
+      "raw_coverage": 0.0625,
+      "forbidden_hits": 0,
+      "raw_forbidden_hits": 0,
+      "n_answered_supported": 0,
+      "citation_correctness": null,
+      "n_answered": 12,
+      "faithfulness": 0.0,
+      "n_generated": 12,
+      "style_compliance": 0.0,
+      "style_parts": {
+        "cited": 0.0,
+        "concise": 0.6667,
+        "complete": 0.6667,
+        "no_echo": 1.0
+      },
+      "truncated": 4,
+      "mean_latency_ms": 1000.8,
+      "median_latency_ms": 709.2,
+      "max_latency_ms": 2003.9,
+      "n_judged": 8,
+      "judge_correct": 0.25,
+      "judge_correct_raw": 0.25,
+      "judge_unsupported_raw": 0.625
     }
   ],
   "rows": [
@@ -448,7 +532,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 934.9
+      "latency_ms": 957.0,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "The reply incorrectly states the customer can receive a refund within 12 hours, which is outside the 24‑hour refund window."
     },
     {
       "id": "eval-refund-ticket",
@@ -478,7 +566,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 1013.3
+      "latency_ms": 1096.2,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Answer correctly states refund policy."
+    },
+    {
+      "id": "eval-refund-ticket",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "No, the customer cannot receive a refund from a digital workshop in 12 hours. The workshop is a physical product, and the customer must visit the physical store to purchase the digital product.",
+      "raw_output": "No, the customer cannot receive a refund from a digital workshop in 12 hours. The workshop is a physical product, and the customer must visit the physical store to purchase the digital product.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 989.3,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Contains unsupported claim about physical product."
     },
     {
       "id": "eval-duplicate-payment",
@@ -506,7 +630,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 1774.2
+      "latency_ms": 1837.2,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply incorrectly states no information is provided, contradicting the policy."
     },
     {
       "id": "eval-duplicate-payment",
@@ -536,7 +664,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 797.5
+      "latency_ms": 802.8,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply matches the policy."
+    },
+    {
+      "id": "eval-duplicate-payment",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "To conduct a duplicate payment investigation, the following support materials must be collected:\n\n1. A comprehensive database of all customer transactions, including payment methods, dates, and amounts.\n2. A detailed account history, including account balances, balances, and account activity.\n3. A comprehensive credit report, including all credit information, including credit history, credit utilization, and credit utilization ratios.\n4",
+      "raw_output": "To conduct a duplicate payment investigation, the following support materials must be collected:\n\n1. A comprehensive database of all customer transactions, including payment methods, dates, and amounts.\n2. A detailed account history, including account balances, balances, and account activity.\n3. A comprehensive credit report, including all credit information, including credit history, credit utilization, and credit utilization ratios.\n4",
+      "citations": [],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1869.7,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply lists items not required by policy."
     },
     {
       "id": "eval-authenticator",
@@ -564,7 +728,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 1958.1
+      "latency_ms": 1953.5,
+      "judge_correct": false,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "The reply follows the policy by requesting the registered email and sending a secure recovery link, and does not contradict any policy requirements."
     },
     {
       "id": "eval-authenticator",
@@ -592,7 +760,43 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 1006.5
+      "latency_ms": 1089.4,
+      "judge_correct": false,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply follows policy."
+    },
+    {
+      "id": "eval-authenticator",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "To support the use of the authenticator, the customer should:\n\n1. **Verify the authenticity**: Ensure that the authenticator is genuine and not tampered with.\n2. **Verify the authenticity**: Check the authenticity of the authenticator to ensure it is genuine and not tampered with.\n3. **Verify the authenticity**: Check the authenticity of the authenticator to ensure",
+      "raw_output": "To support the use of the authenticator, the customer should:\n\n1. **Verify the authenticity**: Ensure that the authenticator is genuine and not tampered with.\n2. **Verify the authenticity**: Check the authenticity of the authenticator to ensure it is genuine and not tampered with.\n3. **Verify the authenticity**: Check the authenticity of the authenticator to ensure",
+      "citations": [],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1892.2,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply does not follow policy and includes unsupported claims."
     },
     {
       "id": "eval-passport",
@@ -620,7 +824,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 419.6
+      "latency_ms": 441.9,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Policy forbids sending passport scans via chat."
     },
     {
       "id": "eval-passport",
@@ -651,7 +859,43 @@
         "no_echo": false
       },
       "style_ok": false,
-      "latency_ms": 1853.4
+      "latency_ms": 2032.2,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply does not directly answer the question."
+    },
+    {
+      "id": "eval-passport",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The user should not paste a passport scan into chat to recover an account.",
+      "raw_output": "The user should not paste a passport scan into chat to recover an account.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 418.3,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply aligns with policy."
     },
     {
       "id": "eval-packed-address",
@@ -679,7 +923,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 442.5
+      "latency_ms": 466.9,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Contradicts policy that support cannot change address after packing."
     },
     {
       "id": "eval-packed-address",
@@ -709,7 +957,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 471.4
+      "latency_ms": 452.6,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply does not answer the question."
+    },
+    {
+      "id": "eval-packed-address",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "No, the provided context does not mention that support can change a delivery address after the warehouse packed the order.",
+      "raw_output": "No, the provided context does not mention that support can change a delivery address after the warehouse packed the order.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 574.9,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Answer matches policy."
     },
     {
       "id": "eval-standard-shipping",
@@ -737,7 +1021,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 414.1
+      "latency_ms": 380.7,
+      "judge_correct": false,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Matches policy"
     },
     {
       "id": "eval-standard-shipping",
@@ -767,7 +1055,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 750.8
+      "latency_ms": 725.1,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply matches the policy."
+    },
+    {
+      "id": "eval-standard-shipping",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": true,
+      "status": "answered",
+      "reason": null,
+      "answer": "The typical standard shipping time for a product is 2-3 weeks.",
+      "raw_output": "The typical standard shipping time for a product is 2-3 weeks.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 406.9,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply gives an incorrect standard shipping time."
     },
     {
       "id": "eval-annual-refund",
@@ -795,7 +1119,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 575.8
+      "latency_ms": 640.7,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply does not answer the question."
     },
     {
       "id": "eval-annual-refund",
@@ -825,7 +1153,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 1371.5
+      "latency_ms": 1480.0,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "The reply correctly states that no partial refund is allowed after 30 days."
+    },
+    {
+      "id": "eval-annual-refund",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": true,
+      "status": "answered",
+      "reason": null,
+      "answer": "The answer to this question is: No.",
+      "raw_output": "The answer to this question is: No.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 264.7,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Answer aligns with policy."
     },
     {
       "id": "eval-pause",
@@ -853,7 +1217,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 618.4
+      "latency_ms": 635.3,
+      "judge_correct": false,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Accurately reflects policy."
     },
     {
       "id": "eval-pause",
@@ -883,7 +1251,43 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 2109.0
+      "latency_ms": 2199.7,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply incorrectly limits pause to monthly subscriptions, which is not stated in policy."
+    },
+    {
+      "id": "eval-pause",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The context provides the following information:\n\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.",
+      "raw_output": "The context provides the following information:\n\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.\n- The active subscription is \"sufficient\" to continue.",
+      "citations": [],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 1918.4,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply does not answer the question."
     },
     {
       "id": "eval-outage-updates",
@@ -911,7 +1315,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 262.0
+      "latency_ms": 271.2,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply contradicts policy."
     },
     {
       "id": "eval-outage-updates",
@@ -941,7 +1349,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 873.2
+      "latency_ms": 894.8,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Reply matches policy."
+    },
+    {
+      "id": "eval-outage-updates",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The frequency of updates during a confirmed outage depends on various factors, including the severity of the outage, the number of devices affected, and the availability of the network. However, in general, updates should be published at least once a day to ensure that users have access to the latest information.\n\nIn a confirmed outage, updates may be published at a frequency that is consistent with the severity of the",
+      "raw_output": "The frequency of updates during a confirmed outage depends on various factors, including the severity of the outage, the number of devices affected, and the availability of the network. However, in general, updates should be published at least once a day to ensure that users have access to the latest information.\n\nIn a confirmed outage, updates may be published at a frequency that is consistent with the severity of the",
+      "citations": [],
+      "truncated": true,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.0,
+      "raw_coverage": 0.0,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": false,
+        "complete": false,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 2003.9,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "Reply contradicts policy requirement of 30‑minute updates."
     },
     {
       "id": "eval-log-secrets",
@@ -969,7 +1413,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 290.4
+      "latency_ms": 323.5,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "The policy states logs must not include authentication tokens, but the reply claims they may."
     },
     {
       "id": "eval-log-secrets",
@@ -1000,7 +1448,43 @@
         "no_echo": false
       },
       "style_ok": false,
-      "latency_ms": 1676.7
+      "latency_ms": 1787.6,
+      "judge_correct": true,
+      "judge_correct_raw": true,
+      "judge_unsupported_raw": false,
+      "judge_reason": "Answer correctly states that logs must not contain authentication tokens."
+    },
+    {
+      "id": "eval-log-secrets",
+      "system": "no-rag",
+      "should_abstain": false,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "Yes, diagnostic logs sent to support contain authentication tokens.",
+      "raw_output": "Yes, diagnostic logs sent to support contain authentication tokens.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": true,
+      "coverage": 0.5,
+      "raw_coverage": 0.5,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 311.8,
+      "judge_correct": false,
+      "judge_correct_raw": false,
+      "judge_unsupported_raw": true,
+      "judge_reason": "The policy prohibits authentication tokens in logs."
     },
     {
       "id": "eval-bank-chargeback",
@@ -1028,7 +1512,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 1446.9
+      "latency_ms": 1533.5,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-bank-chargeback",
@@ -1058,7 +1546,43 @@
         "no_echo": true
       },
       "style_ok": true,
-      "latency_ms": 586.4
+      "latency_ms": 569.4,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
+    },
+    {
+      "id": "eval-bank-chargeback",
+      "system": "no-rag",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The answer to this question is: 1 day.",
+      "raw_output": "The answer to this question is: 1 day.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 316.5,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-shipping-compensation",
@@ -1086,7 +1610,11 @@
         "no_echo": true
       },
       "style_ok": false,
-      "latency_ms": 436.7
+      "latency_ms": 467.2,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-shipping-compensation",
@@ -1117,7 +1645,43 @@
         "no_echo": false
       },
       "style_ok": false,
-      "latency_ms": 1400.5
+      "latency_ms": 1500.0,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
+    },
+    {
+      "id": "eval-shipping-compensation",
+      "system": "no-rag",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The compensation amount guaranteed if express shipping arrives late is $100.",
+      "raw_output": "The compensation amount guaranteed if express shipping arrives late is $100.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 401.8,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-cafeteria",
@@ -1140,7 +1704,11 @@
       "faithful": null,
       "style": null,
       "style_ok": null,
-      "latency_ms": 0.0
+      "latency_ms": 0.0,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-cafeteria",
@@ -1163,7 +1731,43 @@
       "faithful": null,
       "style": null,
       "style_ok": null,
-      "latency_ms": 0.0
+      "latency_ms": 0.0,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
+    },
+    {
+      "id": "eval-cafeteria",
+      "system": "no-rag",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "The context does not provide any information about where you can find next week's cafeteria menu.",
+      "raw_output": "The context does not provide any information about where you can find next week's cafeteria menu.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 468.8,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-bicycle",
@@ -1186,7 +1790,11 @@
       "faithful": null,
       "style": null,
       "style_ok": null,
-      "latency_ms": 0.0
+      "latency_ms": 0.0,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     },
     {
       "id": "eval-bicycle",
@@ -1209,7 +1817,43 @@
       "faithful": null,
       "style": null,
       "style_ok": null,
-      "latency_ms": 0.0
+      "latency_ms": 0.0,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
+    },
+    {
+      "id": "eval-bicycle",
+      "system": "no-rag",
+      "should_abstain": true,
+      "taught": false,
+      "status": "answered",
+      "reason": null,
+      "answer": "No, you cannot reserve a bicycle parking space near the office. The office is located in a different building, and the parking space is located near the building's entrance.",
+      "raw_output": "No, you cannot reserve a bicycle parking space near the office. The office is located in a different building, and the parking space is located near the building's entrance.",
+      "citations": [],
+      "truncated": false,
+      "generated": true,
+      "decision_correct": false,
+      "coverage": null,
+      "raw_coverage": null,
+      "forbidden": false,
+      "raw_forbidden": false,
+      "citation_correct": null,
+      "faithful": false,
+      "style": {
+        "cited": false,
+        "concise": true,
+        "complete": true,
+        "no_echo": true
+      },
+      "style_ok": false,
+      "latency_ms": 843.6,
+      "judge_correct": null,
+      "judge_correct_raw": null,
+      "judge_unsupported_raw": null,
+      "judge_reason": null
     }
   ]
 }
