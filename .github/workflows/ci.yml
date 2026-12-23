@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.13.6"
+          enable-cache: true
+
+      # Installs Python from .python-version and CPU-only torch (see pyproject.toml).
+      - name: Install
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check src tests
+
+      - name: Validate data
+        run: uv run python -m northstar_hybrid inspect-data
+
+      # Offline tests; the `model` tests need downloaded models and the trained
+      # adapter and are run locally with `uv run pytest -m ""`.
+      - name: Test
+        run: uv run pytest -q

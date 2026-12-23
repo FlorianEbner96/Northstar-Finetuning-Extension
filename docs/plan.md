@@ -1,6 +1,7 @@
 # Project Plan: Northstar Hybrid RAG + LoRA
 
-Step-by-step plan for the assignment in [project-description.md](../project-description.md).
+Step-by-step plan for the assignment brief (`project-description.md`, removed in step 15;
+the five submission questions are answered in the [README](../README.md)).
 Work happens directly on `main` (no feature branches or pull requests).
 
 ## Sources We Build On
@@ -11,7 +12,8 @@ Work happens directly on `main` (no feature branches or pull requests).
 | `../fine-tuning-small-models` | SmolLM2-135M-Instruct (pinned revision), native chat template, response-only loss (`-100` masking), LoRA `r=8, alpha=16, dropout=0.05` on `q_proj`/`v_proj`, hand-written AdamW loop, `training_summary.json` with data SHA-256, adapter provenance check on load, greedy decoding with a `truncated` flag. |
 | `../finetuning-rag-strategy` | Keep retrieval fixed so only the behaviour component differs; status taxonomy; training examples must show the exact target behaviour including citations; decision criteria (freshness, auditability, behaviour consistency, latency, cost, maintenance); treat the hybrid as a hypothesis to measure. |
 
-The `solution/` folder is not used, not even as guidance.
+The template's `solution/` folder was not used, not even as guidance, and was deleted
+in step 15.
 
 ## Decisions
 
@@ -110,6 +112,6 @@ The `solution/` folder is not used, not even as guidance.
 
 ### M5 Wrap-Up
 
-15. [ ] Rewrite the README (architecture, commands, results, answers to the five
+15. [x] Rewrite the README (architecture, commands, results, answers to the five
     questions), CI workflow, delete `solution/` and `project-description.md` (and
     update links that point to them, e.g. in this plan).
