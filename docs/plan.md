@@ -72,7 +72,7 @@ The `solution/` folder is not used, not even as guidance.
 7. [x] `training.py`: response-only masking, LoRA, optimisation loop, loss history,
    trainable/total parameters, adapter + `training_summary.json` (SHA-256, revision,
    hyperparameters). CLI `train`.
-8. [ ] Adapter reload with provenance check; tokenisation/boundary tests.
+8. [x] Adapter reload with provenance check; tokenisation/boundary tests.
 
 ### M3 Comparable Systems
 

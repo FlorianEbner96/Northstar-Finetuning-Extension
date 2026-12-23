@@ -5,11 +5,14 @@ from collections import Counter
 
 import click
 
+from .adapter import load_for_inference, verify_adapter
 from .calibration import retrieve_ungated, run_grid, select
 from .config import Settings
 from .datasets import inspect_data, load_cases
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
 from .indexing import build_index
+from .ingestion import chunk_documents, load_documents
+from .prompts import format_context, render_prompt, style_guidance
 from .retrieval import Retriever, accepted_hits, passes_gate
 from .training import train_adapter
 
@@ -199,3 +202,44 @@ def train() -> None:
     if not report.ok:
         raise click.ClickException("Data validation failed; run `inspect-data` first.")
     train_adapter(settings, log=click.echo)
+
+
+@cli.command("check-adapter")
+@click.option(
+    "--question", default="How fast is express delivery?", show_default=True,
+    help="Question for the logit comparison; its context is the shipping policy.",
+)
+def check_adapter(question: str) -> None:
+    """Verify the adapter's provenance, reload it, and show that it changes the model."""
+
+    import torch
+
+    settings = Settings.from_env()
+    summary = verify_adapter(settings)
+    click.echo(f"Provenance OK: {summary['base_model']}@{summary['base_model_revision']}, "
+               f"training data sha256 {summary['training_sha256'][:12]}..., "
+               f"prompt format {summary['prompt_format']}")
+    click.echo(f"LoRA r={summary['lora']['r']} alpha={summary['lora']['alpha']} "
+               f"dropout={summary['lora']['dropout']} on {summary['lora']['target_modules']}; "
+               f"final epoch loss {summary['epoch_losses'][-1]}")
+
+    chunks = chunk_documents(load_documents(settings.knowledge_base_dir, settings.project_root))
+    context = format_context([c for c in chunks if c.document_id == "shipping"],
+                             style_guidance(chunks))
+    tokenizer, base = load_for_inference(settings, with_adapter=False)
+    _, hybrid = load_for_inference(settings, with_adapter=True)
+    prompt = render_prompt(tokenizer, context, question)
+    ids = tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
+    with torch.no_grad():
+        base_logits = base(**ids).logits[0, -1]
+        hybrid_logits = hybrid(**ids).logits[0, -1]
+    trainable = sum(p.numel() for p in hybrid.parameters() if p.requires_grad)
+    click.echo(f"Reloaded for inference: {trainable} trainable parameters (frozen)")
+    click.echo(f"Prompt tokens: {ids['input_ids'].shape[1]}; "
+               f"max |logit difference| on the next token: "
+               f"{float((hybrid_logits - base_logits).abs().max()):.4f}")
+    for name, logits in (("base", base_logits), ("hybrid", hybrid_logits)):
+        top = torch.topk(logits.softmax(-1), 3)
+        tokens = ", ".join(f"{tokenizer.decode([int(i)])!r} {float(p):.2f}"
+                           for p, i in zip(top.values, top.indices, strict=True))
+        click.echo(f"  {name:<7} first-token top 3: {tokens}")
