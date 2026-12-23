@@ -83,6 +83,12 @@ def test_ordinary_answer_is_not_an_abstention():
     assert not is_insufficient("Express shipping takes one to two business days. [shipping]")
 
 
+def test_echoed_style_guidance_is_not_an_abstention():
+    echo = ("Start with the direct answer. If the retrieved evidence does not answer the "
+            "question, say that the approved material is insufficient and escalate.")
+    assert not is_insufficient(echo)
+
+
 # --- generator ----------------------------------------------------------------------
 
 

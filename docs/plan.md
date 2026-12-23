@@ -80,7 +80,7 @@ The `solution/` folder is not used, not even as guidance.
    flag.
 10. [x] `pipeline.py`: gate -> generate -> validate citations -> status. CLI
     `ask --system base|hybrid|no-rag`.
-11. [ ] Milestone evidence: base vs hybrid on the same evidence, one abstention, one
+11. [x] Milestone evidence: base vs hybrid on the same evidence, one abstention, one
     rejected answer.
 
 ### M4 Benchmark And Decision

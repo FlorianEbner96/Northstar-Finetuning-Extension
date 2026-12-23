@@ -20,9 +20,9 @@ from .config import Settings
 from .prompts import render_prompt
 
 CITATION_PATTERN = re.compile(r"\[([^\[\]]*)\]")
-# The core of the instructed abstention sentence; the escalation tail is optional
+# The start of the instructed abstention sentence; the escalation tail is optional
 # because a small model may drop or rephrase it.
-_INSUFFICIENT_CORE = "approved material is insufficient"
+_INSUFFICIENT_CORE = "the approved material is insufficient"
 
 
 def citations_in(text: str) -> list[str]:
@@ -40,9 +40,14 @@ def _normalize(text: str) -> str:
 
 
 def is_insufficient(text: str) -> bool:
-    """Recognise the instructed abstention reply despite case, punctuation or citations."""
+    """Recognise the instructed abstention reply despite case, punctuation or citations.
 
-    return _normalize(_INSUFFICIENT_CORE) in _normalize(text)
+    The reply must START with it: the response-style guidance itself contains the
+    phrase ("say that the approved material is insufficient"), so a model that echoes
+    the guidance has not abstained.
+    """
+
+    return _normalize(text).startswith(_normalize(_INSUFFICIENT_CORE))
 
 
 def answer_text(text: str) -> str:
