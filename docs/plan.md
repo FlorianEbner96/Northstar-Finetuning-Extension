@@ -76,7 +76,7 @@ The `solution/` folder is not used, not even as guidance.
 
 ### M3 Comparable Systems
 
-9. [ ] `generation.py`: `LocalGenerator(adapter=None | path)`, greedy, `truncated`
+9. [x] `generation.py`: `LocalGenerator(adapter=None | path)`, greedy, `truncated`
    flag.
 10. [ ] `pipeline.py`: gate -> generate -> validate citations -> status. CLI
     `ask --system base|hybrid|no-rag`.
