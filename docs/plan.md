@@ -104,7 +104,7 @@ The `solution/` folder is not used, not even as guidance.
     latency.
 13. [x] Bonus: no-RAG baseline; optional LLM judge as a separate metric with a no-key
     path.
-14. [ ] `reports/evaluation_report.md`: configuration, aggregate table, per-case
+14. [x] `reports/evaluation_report.md`: configuration, aggregate table, per-case
     evidence, at least two failure analyses, threshold evidence, cost, and a
     recommendation along the decision criteria.
 
