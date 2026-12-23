@@ -26,6 +26,10 @@ The `solution/` folder is not used, not even as guidance.
   mirroring the training contexts (retrieved style chunks are not repeated).
 - **Sequence length:** `MAX_SEQUENCE_LENGTH=384` caps a training example or an
   inference prompt plus `MAX_NEW_TOKENS` (worst-case prompt measured at 300 tokens).
+- **Learning rate:** 2e-4 (8 epochs, batch 2, seed 42), fixed from the training signal
+  alone before any held-out run: the loss falls smoothly from 1.61 to 0.82 without
+  memorising the 16 examples (the lesson's 2e-3 reached 0.27). A higher learning rate
+  is a candidate follow-up experiment, never a choice made on `cases.json`.
 - **Answer status:** `answered`, `abstained`, `rejected` (citations not in the
   retrieved evidence), plus a `truncated` flag.
 
@@ -65,7 +69,7 @@ The `solution/` folder is not used, not even as guidance.
 
 6. [x] `prompts.py`: one system prompt, evidence as `[doc_id] text`, native chat
    template.
-7. [ ] `training.py`: response-only masking, LoRA, optimisation loop, loss history,
+7. [x] `training.py`: response-only masking, LoRA, optimisation loop, loss history,
    trainable/total parameters, adapter + `training_summary.json` (SHA-256, revision,
    hyperparameters). CLI `train`.
 8. [ ] Adapter reload with provenance check; tokenisation/boundary tests.

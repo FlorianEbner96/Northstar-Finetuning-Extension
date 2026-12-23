@@ -11,6 +11,7 @@ from .datasets import inspect_data, load_cases
 from .encoders import DenseEncoder, HashDenseEncoder, SentenceTransformerEncoder
 from .indexing import build_index
 from .retrieval import Retriever, accepted_hits, passes_gate
+from .training import train_adapter
 
 
 def _dense_encoder(settings: Settings, smoke: bool) -> DenseEncoder:
@@ -187,3 +188,14 @@ def calibrate(cases_path: str, smoke: bool) -> None:
     }
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     click.echo(f"Wrote {out.relative_to(settings.project_root).as_posix()}")
+
+
+@cli.command()
+def train() -> None:
+    """Train the LoRA adapter locally and save it with training_summary.json."""
+
+    settings = Settings.from_env()
+    report = inspect_data(settings)
+    if not report.ok:
+        raise click.ClickException("Data validation failed; run `inspect-data` first.")
+    train_adapter(settings, log=click.echo)
