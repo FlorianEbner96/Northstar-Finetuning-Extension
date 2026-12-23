@@ -1,6 +1,14 @@
-"""Shared test fixtures."""
+"""Shared test fixtures: isolated environment, offline encoders, real corpus."""
+
+from pathlib import Path
 
 import pytest
+
+from northstar_hybrid.encoders import BM25SparseEncoder, HashDenseEncoder
+from northstar_hybrid.ingestion import chunk_documents, embed_text, load_documents
+from northstar_hybrid.store import VectorStore
+
+ROOT = Path(__file__).resolve().parents[1]
 
 ENV_VARS = (
     "BASE_MODEL",
@@ -31,3 +39,33 @@ def clean_env(monkeypatch):
 
     for name in ENV_VARS:
         monkeypatch.delenv(name, raising=False)
+
+
+@pytest.fixture(scope="session")
+def corpus_chunks():
+    """The real knowledge base, chunked (16 chunks)."""
+
+    return chunk_documents(load_documents(ROOT / "data" / "knowledge_base", ROOT))
+
+
+@pytest.fixture(scope="session")
+def hash_encoder():
+    return HashDenseEncoder()
+
+
+@pytest.fixture(scope="session")
+def sparse_encoder(corpus_chunks):
+    encoder = BM25SparseEncoder()
+    encoder.fit([embed_text(c) for c in corpus_chunks])
+    return encoder
+
+
+@pytest.fixture
+def indexed_store(corpus_chunks, hash_encoder, sparse_encoder):
+    """In-memory Qdrant holding the real corpus, built with offline encoders."""
+
+    texts = [embed_text(c) for c in corpus_chunks]
+    store = VectorStore(hash_encoder.dimension)
+    store.replace(corpus_chunks, hash_encoder.encode(texts), sparse_encoder.encode_documents(texts))
+    yield store
+    store.close()

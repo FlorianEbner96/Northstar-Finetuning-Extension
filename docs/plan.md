@@ -49,7 +49,7 @@ The `solution/` folder is not used, not even as guidance.
 
 2. [x] `datasets.py`: schemas, source IDs exist in the knowledge base, unique IDs,
    training/evaluation overlap check (exact and near-duplicate). CLI `inspect-data`.
-3. [ ] Port ingestion, encoders (MiniLM + BM25) and the Qdrant store. CLI `index`
+3. [x] Port ingestion, encoders (MiniLM + BM25) and the Qdrant store. CLI `index`
    with a sample chunk.
 4. [ ] Retriever with RRF, top-k and gate (dense >= x and BM25 > 0).
 5. [ ] Write `data/calibration/calibration.json` (rephrased supported questions,

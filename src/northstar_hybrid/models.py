@@ -14,9 +14,12 @@ class Chunk(BaseModel):
     chunk_id: str
     document_id: str
     title: str
+    section: str | None = None
     position: int
     text: str
+    word_count: int
     source_path: str
+    content_sha256: str
 
 
 class Hit(Chunk):
